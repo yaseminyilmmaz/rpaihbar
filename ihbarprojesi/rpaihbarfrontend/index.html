@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>İhbarNet</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <button id="menuBtn" class="hamburger small">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="app-brand-topbar">İhbarNet</div>
+
+    <div class="topbar-right" id="topbarRight">
+      <button id="openLoginBtn" class="btn-primary">Giriş Yap</button>
+      <div id="techLoginWrap" style="display:none;">
+        <input type="text" id="techUserInput" placeholder="Kullanıcı" />
+        <input type="password" id="techPassInput" placeholder="Şifre" />
+        <button id="techLoginBtn">Giriş Yap</button>
+      </div>
+
+      <div id="techLoggedWrap" style="display:none;">
+        <span id="techNameBadge">Teknisyen</span>
+        <button id="techLogoutBtn">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <ul id="navList">
+          <li data-key="ihbar-bildir" class="user-only"><a href="#" class="nav-link">İhbar Bildir</a></li>
+          <li data-key="ihbar-durum" class="user-only"><a href="#" class="nav-link">İhbar Durum</a></li>
+          <li data-key="su-fatura" class="user-only"><a href="#" class="nav-link">Su Fatura</a></li>
+          <li data-key="ihbarlar" class="tech-only" style="display:none;"><a href="#" class="nav-link">İhbarlar</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="card" id="cardContent">
+        <h2 id="pageTitle">İhbar Bildir</h2>
+        <div id="pageInner">
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="detailOverlay" style="display:none;">
+    <div class="modal">
+      <h3>İhbar Detayı</h3>
+      <div id="detailContent"></div>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button id="closeDetailBtn" class="btn">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="locationOverlay" style="display:none;">
+    <div class="modal">
+      <h3>Konum Detayı</h3>
+      <div id="mapDetail"></div>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button id="closeMapDetailBtn" class="btn">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
